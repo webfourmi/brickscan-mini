@@ -1,58 +1,68 @@
 {
   "format": "brickscan-code-catalog-overlay",
   "schemaVersion": 1,
-  "catalogVersion": 2,
-  "updated": "2026-10-10",
-  "description": "Catalogue distant pour ajouter ou corriger des séries sans modifier le moteur de scan. Les séries intégrées à l'application restent utilisées comme base de secours. La Série 30 est ajoutée en préversion avec les informations disponibles avant sa sortie.",
+  "catalogVersion": 3,
+  "updated": "2026-12-29",
+  "description": "Catalogue distant pour ajouter ou corriger des séries sans modifier le moteur de scan. Série 30 : identifiants Data Matrix du lot S documentés avant la sortie officielle.",
   "series": [
     {
       "id": "series-30",
-      "name": "Série 30 (préversion)",
+      "name": "Série 30",
       "set": "71054",
       "year": 2027,
       "category": "standard",
-      "scannable": false,
-      "provisional": true,
-      "note": "Liste prépublication. Codes Data Matrix et images officielles non encore disponibles de façon vérifiable.",
+      "scannable": true,
+      "provisional": false,
+      "note": "Codes communautaires du lot S (Europe), relevés sur des boîtes ouvertes. Les codes des autres lots ne sont pas confirmés ; aucune vérification sur une boîte physique par BrickScan Mini.",
       "figures": [
         {
           "id": "series-30-1",
           "number": 1,
-          "name": "Guerrier Oni",
-          "name_en": "Oni Warrior",
-          "codes": [],
+          "name": "Cyber-samouraï",
+          "name_en": "Cyber Samurai",
+          "codes": [
+            "6652344"
+          ],
           "noRemotePhoto": true
         },
         {
           "id": "series-30-2",
           "number": 2,
-          "name": "Enfant fleur",
-          "name_en": "Flower Kid",
-          "codes": [],
+          "name": "Elfe du printemps",
+          "name_en": "Spring Elf",
+          "codes": [
+            "6652345"
+          ],
           "noRemotePhoto": true
         },
         {
           "id": "series-30-3",
           "number": 3,
           "name": "Chevalier du Corbeau",
-          "name_en": "Raven Knight",
-          "codes": [],
+          "name_en": "Champion Knight",
+          "codes": [
+            "6652346"
+          ],
           "noRemotePhoto": true
         },
         {
           "id": "series-30-4",
           "number": 4,
-          "name": "Gondolier vénitien",
-          "name_en": "Venetian Gondolier",
-          "codes": [],
+          "name": "Passionné de gondoles",
+          "name_en": "Gondola Fan",
+          "codes": [
+            "6652348"
+          ],
           "noRemotePhoto": true
         },
         {
           "id": "series-30-5",
           "number": 5,
-          "name": "Femme en costume d’ours",
-          "name_en": "Teddy Bear Costume",
-          "codes": [],
+          "name": "Fan des ours en peluche",
+          "name_en": "Teddy Bear Fan",
+          "codes": [
+            "6652349"
+          ],
           "noRemotePhoto": true
         },
         {
@@ -60,58 +70,74 @@
           "number": 6,
           "name": "Fleuriste",
           "name_en": "Florist",
-          "codes": [],
+          "codes": [
+            "6652351"
+          ],
           "noRemotePhoto": true
         },
         {
           "id": "series-30-7",
           "number": 7,
-          "name": "Monstre marin",
-          "name_en": "Sea Monster",
-          "codes": [],
+          "name": "Monstre-crabe Kaiju",
+          "name_en": "Kaiju Crab Monster",
+          "codes": [
+            "6652350"
+          ],
           "noRemotePhoto": true
         },
         {
           "id": "series-30-8",
           "number": 8,
           "name": "Présentateur de jeu télévisé",
-          "name_en": "Game Show Host",
-          "codes": [],
+          "name_en": "Gameshow Host",
+          "codes": [
+            "6652352"
+          ],
           "noRemotePhoto": true
         },
         {
           "id": "series-30-9",
           "number": 9,
-          "name": "Femme au spa",
-          "name_en": "Spa Lady",
-          "codes": [],
+          "name": "Cliente du spa",
+          "name_en": "Spa Customer",
+          "codes": [
+            "6652353"
+          ],
           "noRemotePhoto": true
         },
         {
           "id": "series-30-10",
           "number": 10,
-          "name": "Jeune chevalier",
-          "name_en": "Kid Knight",
-          "codes": [],
+          "name": "Défenseur de la cabane dans les arbres",
+          "name_en": "Treehouse Defender",
+          "codes": [
+            "6652354"
+          ],
           "noRemotePhoto": true
         },
         {
           "id": "series-30-11",
           "number": 11,
-          "name": "Femme avec corgi",
-          "name_en": "Lady with Corgi",
-          "codes": [],
+          "name": "Dresseur de chien",
+          "name_en": "Dog Agility Trainer",
+          "codes": [
+            "6652355"
+          ],
           "noRemotePhoto": true
         },
         {
           "id": "series-30-12",
           "number": 12,
-          "name": "Personnage au mohawk rose",
-          "name_en": "Colorful Mohawk Character",
-          "codes": [],
+          "name": "Néo-drifteuse",
+          "name_en": "Neo Drifter",
+          "codes": [
+            "6652347"
+          ],
           "noRemotePhoto": true
         }
-      ]
+      ],
+      "source": "https://www.collexstash.com/fr/news/lego-minifigures-serie-30-guide-codes",
+      "sourceDate": "2026-12-29"
     }
   ],
   "template": {
