@@ -24,7 +24,13 @@
         figures: mergeFigures(previous.figures, incoming.figures)
       });
     }
-    return [...byId.values()];
+    // Keep numbered series in descending order even when a new one
+    // arrives via the catalogue overlay; preserve the order of specials.
+    const all = [...byId.values()];
+    const isNumbered = series => /^series-\d+$/.test(series.id);
+    const numbered = all.filter(isNumbered).sort((a, b) =>
+      Number(b.id.slice(7)) - Number(a.id.slice(7)));
+    return [...numbered, ...all.filter(series => !isNumbered(series))];
   }
 
   function applyCachedCatalog() {

@@ -1,6 +1,6 @@
 {
-  "version": "2.12.1",
-  "build": 2121,
-  "released": "2026-09-20",
-  "notes": "Après chaque scan, la caméra est réellement arrêtée puis rouverte pour la figurine suivante, avec remise à zéro de l’anti-doublon"
+  "version": "2.12.2",
+  "build": 2122,
+  "released": "2026-12-29",
+  "notes": "Les nouvelles séries standard sont classées de la plus récente à la plus ancienne ; la série 30 apparaît en tête."
 }
