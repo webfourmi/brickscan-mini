@@ -47,8 +47,10 @@ function runtime(localStorage, sessionStorage=storage(), offline=false) {
     }
     return nodes.get(id);
   }
-  const document={getElementById:node,querySelectorAll:()=>[],};
-  const context=vm.createContext({window:{addEventListener(){}},document,navigator:{},localStorage,sessionStorage,
+  const navCollection=node('navCollection');
+  navCollection.dataset.view='collectionView';
+  const document={getElementById:node,querySelectorAll:selector=>selector==='.nav-btn'?[navCollection]:[],};
+  const context=vm.createContext({window:{addEventListener(){},scrollTo(){}},document,navigator:{},localStorage,sessionStorage,
     fetch:async()=>{if(offline) throw Error('offline');return {ok:true,json:async()=>structuredClone(catalog)};},
     location:{reload(){reloads++;}},console:{warn(){},error:console.error},
     confirm:()=>true, setTimeout:(fn)=>{timers.push(fn);return timers.length;},clearTimeout(){}});
@@ -122,4 +124,36 @@ test('offline loader serves the updated cached catalogue',async()=>{
   off.identify('6652347');
   assert.equal(off.node('resultCode').textContent,'6652347');
   assert.equal(off.node('resultCard').classList.contains('hidden'),false);
+});
+
+test('standard series selector is descending, including new overlays', async()=>{
+  const {next}=await updated();
+  await next.node('navCollection').handlers.click();
+  const filters=[...next.node('seriesFilters').innerHTML.matchAll(/data-filter="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(filters[0],'all');
+  const standard=filters.filter(id=>/^series-\d+$/.test(id));
+  assert.deepEqual(standard,Array.from({length:30},(_,i)=>'series-'+(30-i)));
+  assert.equal(filters[1],'series-30');
+  assert.match(next.node('collectionGrid').innerHTML,/data-id="series-30-1"/);
+  assert.ok(next.node('collectionGrid').innerHTML.indexOf('data-id="series-30-1"') < next.node('collectionGrid').innerHTML.indexOf('data-id="series-29-1"'));
+});
+test('ordering keeps every special series in its original order', async()=>{
+  const base=runtime(storage()).context.window.MINIFIG_DATA;
+  const {next}=await updated();
+  const specials=data=>Array.from(data).filter(s=>!/^series-\d+$/.test(s.id)).map(s=>s.id);
+  assert.deepEqual(specials(next.context.window.MINIFIG_DATA),specials(base));
+});
+test('release assets match build and precache without changing catalogue',()=>{
+  const version=JSON.parse(fs.readFileSync(path.join(root,'version.json')));
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const sw=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
+  const dynamic=fs.readFileSync(path.join(root,'v22.js'),'utf8');
+  assert.match(sw,new RegExp('brickscan-mini-v'+version.version.replace(/\./g,'\\.')));
+  const urls=[...html.matchAll(/(?:src|href)="([^"]+\?v=\d+)"/g),...dynamic.matchAll(/\.src = '([^']+\?v=\d+)'/g)].map(m=>m[1]);
+  for(const url of urls){
+    assert.ok(url.endsWith('?v='+version.build),url);
+    assert.ok(sw.includes('"'+url+'"'),url);
+    assert.ok(fs.existsSync(path.join(root,url.split('?')[0])),url);
+  }
+  assert.equal(catalog.catalogVersion,3);
 });
