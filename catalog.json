@@ -1,9 +1,9 @@
 {
   "format": "brickscan-code-catalog-overlay",
   "schemaVersion": 1,
-  "catalogVersion": 3,
+  "catalogVersion": 4,
   "updated": "2026-12-29",
-  "description": "Catalogue distant pour ajouter ou corriger des séries sans modifier le moteur de scan. Série 30 : identifiants Data Matrix du lot S documentés avant la sortie officielle.",
+  "description": "Catalogue distant pour ajouter ou corriger des séries sans modifier le moteur de scan. Série 30 : codes du lot S documentés, avec les 12 visuels L-Scan.",
   "series": [
     {
       "id": "series-30",
@@ -23,7 +23,9 @@
           "codes": [
             "6652344"
           ],
-          "noRemotePhoto": true
+          "noRemotePhoto": false,
+          "image": "https://raw.githubusercontent.com/le0pard/lego-scanner/main/src/lib/assets/minifigures/series-30/cyber-samurai.jpg",
+          "imageSource": "L-Scan"
         },
         {
           "id": "series-30-2",
@@ -33,7 +35,9 @@
           "codes": [
             "6652345"
           ],
-          "noRemotePhoto": true
+          "noRemotePhoto": false,
+          "image": "https://raw.githubusercontent.com/le0pard/lego-scanner/main/src/lib/assets/minifigures/series-30/spring-elf.jpg",
+          "imageSource": "L-Scan"
         },
         {
           "id": "series-30-3",
@@ -43,7 +47,9 @@
           "codes": [
             "6652346"
           ],
-          "noRemotePhoto": true
+          "noRemotePhoto": false,
+          "image": "https://raw.githubusercontent.com/le0pard/lego-scanner/main/src/lib/assets/minifigures/series-30/champion-knight.jpg",
+          "imageSource": "L-Scan"
         },
         {
           "id": "series-30-4",
@@ -53,7 +59,9 @@
           "codes": [
             "6652348"
           ],
-          "noRemotePhoto": true
+          "noRemotePhoto": false,
+          "image": "https://raw.githubusercontent.com/le0pard/lego-scanner/main/src/lib/assets/minifigures/series-30/gondola-fan.jpg",
+          "imageSource": "L-Scan"
         },
         {
           "id": "series-30-5",
@@ -63,7 +71,9 @@
           "codes": [
             "6652349"
           ],
-          "noRemotePhoto": true
+          "noRemotePhoto": false,
+          "image": "https://raw.githubusercontent.com/le0pard/lego-scanner/main/src/lib/assets/minifigures/series-30/teddy-bear-fan.jpg",
+          "imageSource": "L-Scan"
         },
         {
           "id": "series-30-6",
@@ -73,7 +83,9 @@
           "codes": [
             "6652351"
           ],
-          "noRemotePhoto": true
+          "noRemotePhoto": false,
+          "image": "https://raw.githubusercontent.com/le0pard/lego-scanner/main/src/lib/assets/minifigures/series-30/florist.jpg",
+          "imageSource": "L-Scan"
         },
         {
           "id": "series-30-7",
@@ -83,7 +95,9 @@
           "codes": [
             "6652350"
           ],
-          "noRemotePhoto": true
+          "noRemotePhoto": false,
+          "image": "https://raw.githubusercontent.com/le0pard/lego-scanner/main/src/lib/assets/minifigures/series-30/kaiju-crab-monster.jpg",
+          "imageSource": "L-Scan"
         },
         {
           "id": "series-30-8",
@@ -93,7 +107,9 @@
           "codes": [
             "6652352"
           ],
-          "noRemotePhoto": true
+          "noRemotePhoto": false,
+          "image": "https://raw.githubusercontent.com/le0pard/lego-scanner/main/src/lib/assets/minifigures/series-30/gameshow-host.jpg",
+          "imageSource": "L-Scan"
         },
         {
           "id": "series-30-9",
@@ -103,7 +119,9 @@
           "codes": [
             "6652353"
           ],
-          "noRemotePhoto": true
+          "noRemotePhoto": false,
+          "image": "https://raw.githubusercontent.com/le0pard/lego-scanner/main/src/lib/assets/minifigures/series-30/spa-customer.jpg",
+          "imageSource": "L-Scan"
         },
         {
           "id": "series-30-10",
@@ -113,7 +131,9 @@
           "codes": [
             "6652354"
           ],
-          "noRemotePhoto": true
+          "noRemotePhoto": false,
+          "image": "https://raw.githubusercontent.com/le0pard/lego-scanner/main/src/lib/assets/minifigures/series-30/treehouse-defender.jpg",
+          "imageSource": "L-Scan"
         },
         {
           "id": "series-30-11",
@@ -123,7 +143,9 @@
           "codes": [
             "6652355"
           ],
-          "noRemotePhoto": true
+          "noRemotePhoto": false,
+          "image": "https://raw.githubusercontent.com/le0pard/lego-scanner/main/src/lib/assets/minifigures/series-30/dog-agility-trainer.jpg",
+          "imageSource": "L-Scan"
         },
         {
           "id": "series-30-12",
@@ -133,11 +155,15 @@
           "codes": [
             "6652347"
           ],
-          "noRemotePhoto": true
+          "noRemotePhoto": false,
+          "image": "https://raw.githubusercontent.com/le0pard/lego-scanner/main/src/lib/assets/minifigures/series-30/neo-drifter.jpg",
+          "imageSource": "L-Scan"
         }
       ],
       "source": "https://www.collexstash.com/fr/news/lego-minifigures-serie-30-guide-codes",
-      "sourceDate": "2026-12-29"
+      "sourceDate": "2026-12-29",
+      "imageSource": "L-Scan",
+      "imageSourceUrl": "https://github.com/le0pard/lego-scanner"
     }
   ],
   "template": {

@@ -74,7 +74,7 @@ async function updated(){
 }
 test('source catalogue activates S scans, preserving the 12 preview IDs',()=>{
   const s=catalog.series.find(s=>s.id==='series-30');
-  assert.equal(catalog.catalogVersion,3);
+  assert.equal(catalog.catalogVersion,4);
   assert.equal(s.scannable,true);
   assert.equal(s.provisional,false);
   assert.equal(s.figures.length,12);
@@ -155,5 +155,32 @@ test('release assets match build and precache without changing catalogue',()=>{
     assert.ok(sw.includes('"'+url+'"'),url);
     assert.ok(fs.existsSync(path.join(root,url.split('?')[0])),url);
   }
-  assert.equal(catalog.catalogVersion,3);
+  assert.equal(catalog.catalogVersion,4);
+});
+test('each Series 30 figure has its source image, keyed by identity', async()=>{
+  const {next}=await updated();
+  const figures=next.context.window.MINIFIG_DATA.find(s=>s.id==='series-30').figures;
+  const prefix='https://raw.githubusercontent.com/le0pard/lego-scanner/main/src/lib/assets/minifigures/series-30/';
+  for (const [code,suffix,name] of expected) {
+    const f=figures.find(f=>f.id==='series-30-'+suffix);
+    const filename=name.toLowerCase().replace(/ /g,'-')+'.jpg';
+    assert.equal(f.image,prefix+filename,code);
+    assert.equal(f.noRemotePhoto,false);
+    assert.equal(f.imageSource,'L-Scan');
+  }
+  assert.equal(new Set(figures.map(f=>f.image)).size,12);
+});
+test('upgrade from catalogue v3 activates photos without changing saved identity or counts', async()=>{
+  const prior=structuredClone(catalog);
+  prior.catalogVersion=3;
+  prior.series[0].figures.forEach(f=>{delete f.image;delete f.imageSource;f.noRemotePhoto=true;});
+  const local=storage({...saved,[CACHE]:JSON.stringify(prior),[VERSION]:'previous'});
+  const session=storage();
+  const first=runtime(local,session);
+  await first.timers.shift()();
+  const next=runtime(local,session);
+  const neo=next.context.window.MINIFIG_DATA.find(s=>s.id==='series-30').figures.find(f=>f.id==='series-30-12');
+  assert.match(neo.image,/neo-drifter\.jpg$/);
+  assert.equal(neo.noRemotePhoto,false);
+  for(const [key,value] of Object.entries(saved))assert.equal(local.getItem(key),value);
 });
